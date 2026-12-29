@@ -1,0 +1,156 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "segments": [
+        {
+          "background": "#363636",
+          "foreground": "#d3d7cf",
+          "style": "plain",
+          "template": " {{ if .WSL }}WSL at {{ end }}{{.Icon}} ",
+          "type": "os"
+        },
+        {
+          "background": "#363636",
+          "foreground": "#969696",
+          "style": "plain",
+          "template": "\ue0b1",
+          "type": "text"
+        },
+        {
+          "background": "#363636",
+          "foreground": "#48e4b0",
+          "properties": {
+            "display_host": false
+          },
+          "style": "plain",
+          "template": " \uf007 {{ .UserName }} ",
+          "type": "session"
+        },
+        {
+          "background": "#363636",
+          "foreground": "#969696",
+          "style": "plain",
+          "template": "\ue0b1",
+          "type": "text"
+        },
+        {
+          "background": "#363636",
+          "foreground": "#e06fbb",
+          "properties": {
+            "display_user": false
+          },
+          "style": "plain",
+          "template": " \uF108 {{ .HostName }} ",
+          "type": "session"
+        },
+        {
+          "background": "#363636",
+          "foreground": "#969696",
+          "style": "plain",
+          "template": "\ue0b1",
+          "type": "text"
+        },
+        {
+          "background": "#363636",
+          "foreground": "#89b4f0",
+          "properties": {
+            "home_icon": "~",
+            "style": "full"
+          },
+          "style": "plain",
+          "template": " \uf07c {{ .Path }} ",
+          "type": "path"
+        },
+        {
+          "background": "#363636",
+          "foreground": "#7ec87e",
+          "foreground_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}#e8c547{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#f26d50{{ end }}",
+            "{{ if gt .Ahead 0 }}#89d1dc{{ end }}",
+            "{{ if gt .Behind 0 }}#7ec87e{{ end }}"
+          ],
+          "properties": {
+            "branch_icon": "\uf126 ",
+            "fetch_stash_count": true,
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          },
+          "style": "plain",
+          "template": "<#969696>\ue0b1</> {{ .UpstreamIcon }}{{ .HEAD }}{{ .BranchStatus }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \uf692 {{ .StashCount }}{{ end }} ",
+          "type": "git"
+        },
+        {
+          "foreground": "#363636",
+          "style": "plain",
+          "template": "\ue0b0",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "foreground": "#363636",
+          "style": "plain",
+          "template": "\ue0b2",
+          "type": "text"
+        },
+        {
+          "background": "#363636",
+          "foreground": "#16C60C",
+          "foreground_templates": ["{{ if gt .Code 0 }}#f44747{{ end }}"],
+          "properties": {
+            "always_enabled": true,
+            "display_exit_code": true
+          },
+          "style": "plain",
+          "template": " {{ if gt .Code 0 }} {{ .Code }}{{ else }} {{ end }} ",
+          "type": "exit"
+        },
+        {
+          "background": "#363636",
+          "foreground": "#FCA17D",
+          "style": "plain",
+          "template": "<#969696>\ue0b3</> \uf0ad ",
+          "type": "root"
+        },
+        {
+          "background": "#363636",
+          "foreground": "#e8c547",
+          "style": "plain",
+          "template": "<#969696>\ue0b3</> \uf252 {{ .FormattedMs }} ",
+          "type": "executiontime"
+        },
+        {
+          "background": "#363636",
+          "foreground": "#b8b8b8",
+          "style": "plain",
+          "template": "<#969696>\ue0b3</> \uf017 {{ .CurrentDate | date .Format }} ",
+          "type": "time"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "#d3d7cf",
+          "style": "plain",
+          "template": "❯",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "console_title_template": "{{ .Shell }} in {{ .Folder }}",
+  "final_space": true,
+  "version": 2
+}

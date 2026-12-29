@@ -1,0 +1,96 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "background": "#29315A",
+          "foreground": "#cfcfcf",
+          "leading_diamond": " ",
+          "style": "diamond",
+          "template": "",
+          "trailing_diamond": "",
+          "type": "root"
+        },
+        {
+          "background": "#29315A",
+          "foreground": "#df4781",
+          "leading_diamond": " ",
+          "style": "diamond",
+          "template": " {{ .CurrentDate | date .Format }}",
+          "trailing_diamond": "",
+          "type": "time"
+        },
+        {
+          "background": "#29315A",
+          "foreground": "#7EF7E2",
+          "leading_diamond": " ",
+          "properties": {
+            "cache_duration": "none",
+            "home_icon": "~",
+            "style": "powerlevel"
+          },
+          "style": "diamond",
+          "template": " {{ .Path }}",
+          "trailing_diamond": "",
+          "type": "path"
+        },
+        {
+          "background": "#29315A",
+          "foreground": "#3EC669",
+          "leading_diamond": " ",
+          "properties": {
+            "branch_icon": " ",
+            "fetch_status": true
+          },
+          "style": "diamond",
+          "template": "{{ if or (.Working.Changed) (.Staging.Changed) }}<#f1e751>{{ .HEAD }}</> {{else}}{{ .HEAD }}{{ end }}",
+          "trailing_diamond": "",
+          "type": "git"
+        },
+        {
+          "background": "#29315A",
+          "foreground": "#c4a000",
+          "leading_diamond": " ",
+          "style": "diamond",
+          "template": " {{ .FormattedMs }}",
+          "trailing_diamond": "",
+          "type": "executiontime"
+        },
+        {
+          "background": "#29315A",
+          "foreground": "#f02e21",
+          "leading_diamond": " ",
+          "style": "diamond",
+          "properties": {
+            "always_enabled": false,
+            "display_exit_code": true
+          },
+          "template": " {{ .Code }}",
+          "trailing_diamond": "",
+          "type": "exit"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "background": "#29315A",
+          "foreground": "#cfcfcf",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": "❯",
+          "trailing_diamond": "",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "final_space": true,
+  "version": 2
+}
