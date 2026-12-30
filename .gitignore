@@ -11,5 +11,8 @@ path
 # fish configs
 dotfiles/config/fish/*
 
+# qBittorrent config
+dotfiles/config/qBittorrent/*
+
 # iterm2
 dotfiles/config/iterm2/*
